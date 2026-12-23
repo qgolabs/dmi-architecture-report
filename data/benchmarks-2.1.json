@@ -1,0 +1,558 @@
+{
+  "schemaVersion": "2.1",
+  "updated": "2026-12-18",
+  "generatedAt": "2026-12-23",
+  "publisher": {
+    "name": "QGO Labs",
+    "url": "https://qgo.one/",
+    "researchUrl": "https://qgo.one/research/"
+  },
+  "architecture": {
+    "name": "DMI (Dynamic Memory-Integrated Native 1.58-Bit Architecture)",
+    "coreScheme": "W1.58A8-FP8 (native ternary weights {-1, 0, +1} trained from scratch + FP8 activations)",
+    "memorySystem": "Persistent cross-chat Pre-RoPE NVMe KV cache (warm FP8 / cold asym-INT4, Lookahead DMA, RoPE re-anchoring, Boundary Fusion — not RAG)",
+    "controlLoop": "Three-stage predictor loop (P1 planner & 1-pass KV selector; P2 async lagged verifier with tail freezing & span correction, continuous on QGO Ultra; P3 sliding output buffer with F_ref verification)",
+    "privacyPolicy": "Zero training on user conversations (raw or anonymized)"
+  },
+  "tiers": {
+    "compact": {
+      "qgoModel": "QGO B.R.O.",
+      "pageUrl": "https://qgo.one/bro/",
+      "benchmarks": [
+        {
+          "id": "aa-index",
+          "name": "QGO General Intelligence Index 2.1",
+          "unit": "points",
+          "higherIsBetter": true,
+          "about": "A composite score across ten evaluations at once: reasoning, knowledge, code, work in a terminal, long context. One figure instead of ten.",
+          "harness": "An QGO Labs / Artificial Analysis v5.0.2 run, with the same prompt and parameters for every model",
+          "coverage": "v2.1 — ten evaluations: AA-Briefcase v1.1, AutomationBench-AA, GDP.pdf, FrontierCode 2.0, Terminal-Bench 4.1, Terminal-Bench-Science, CritPt v2, AA-Omniscience v1.1, HLE-Diamond, SWE-bench Pro",
+          "scoring": "pass@1",
+          "source": {
+            "label": "QGO Labs · Artificial Analysis",
+            "url": "https://artificialanalysis.ai/leaderboards/models",
+            "retrieved": "2026-12-18"
+          },
+          "results": [
+            {
+              "model": "QGO B.R.O.",
+              "vendor": "QGO Labs",
+              "qgoModel": true,
+              "score": 62,
+              "status": "measured"
+            },
+            {
+              "model": "Gemini 4 Hydrogen",
+              "vendor": "Google",
+              "qgoModel": false,
+              "score": 51,
+              "status": "measured",
+              "note": "high mode"
+            },
+            {
+              "model": "Gemma 4 31B",
+              "vendor": "Google",
+              "qgoModel": false,
+              "score": 39,
+              "status": "measured",
+              "note": "open weights"
+            },
+            {
+              "model": "Claude Haiku 5.5",
+              "vendor": "Anthropic",
+              "qgoModel": false,
+              "score": 37,
+              "status": "measured",
+              "note": "max mode"
+            },
+            {
+              "model": "Gemma 4 26B A4B",
+              "vendor": "Google",
+              "qgoModel": false,
+              "score": 31,
+              "status": "measured",
+              "note": "open weights"
+            },
+            {
+              "model": "GPT-6 Luna",
+              "vendor": "OpenAI",
+              "qgoModel": false,
+              "score": 28,
+              "status": "measured"
+            },
+            {
+              "model": "Qwen4 35B A3B",
+              "vendor": "Alibaba",
+              "qgoModel": false,
+              "score": 25,
+              "status": "measured",
+              "note": "open weights"
+            },
+            {
+              "model": "Gemma 4 E4B",
+              "vendor": "Google",
+              "qgoModel": false,
+              "score": 19,
+              "status": "measured",
+              "note": "open weights"
+            }
+          ]
+        }
+      ]
+    },
+    "mid": {
+      "qgoModel": "QGO Liquid",
+      "pageUrl": "https://qgo.one/liquid/",
+      "benchmarks": [
+        {
+          "id": "aa-index",
+          "name": "QGO General Intelligence Index 2.1",
+          "unit": "points",
+          "higherIsBetter": true,
+          "about": "A composite score across ten evaluations at once: reasoning, knowledge, code, work in a terminal, long context.",
+          "harness": "An QGO Labs / Artificial Analysis v5.0.2 run, with the same prompt and parameters for every model",
+          "coverage": "v2.1 — ten evaluations: AA-Briefcase v1.1, AutomationBench-AA, GDP.pdf, FrontierCode 2.0, Terminal-Bench 4.1, Terminal-Bench-Science, CritPt v2, AA-Omniscience v1.1, HLE-Diamond, SWE-bench Pro",
+          "scoring": "pass@1",
+          "source": {
+            "label": "QGO Labs · Artificial Analysis",
+            "url": "https://artificialanalysis.ai/leaderboards/models",
+            "retrieved": "2026-12-18"
+          },
+          "results": [
+            {
+              "model": "QGO Liquid",
+              "vendor": "QGO Labs",
+              "qgoModel": true,
+              "score": 68,
+              "status": "measured"
+            },
+            {
+              "model": "Gemini 4 Neon",
+              "vendor": "Google",
+              "qgoModel": false,
+              "score": 60,
+              "status": "measured",
+              "note": "high mode"
+            },
+            {
+              "model": "GPT-6.2 Sol",
+              "vendor": "OpenAI",
+              "qgoModel": false,
+              "score": 55,
+              "status": "measured",
+              "note": "high mode"
+            },
+            {
+              "model": "Claude Sonnet 5.5",
+              "vendor": "Anthropic",
+              "qgoModel": false,
+              "score": 47,
+              "status": "measured",
+              "note": "high mode"
+            },
+            {
+              "model": "MiniMax M4",
+              "vendor": "MiniMax",
+              "qgoModel": false,
+              "score": 47,
+              "status": "measured",
+              "note": "max mode"
+            },
+            {
+              "model": "Grok 4.7",
+              "vendor": "xAI",
+              "qgoModel": false,
+              "score": 46,
+              "status": "measured",
+              "note": "high mode"
+            },
+            {
+              "model": "Qwen4 Max",
+              "vendor": "Alibaba",
+              "qgoModel": false,
+              "score": 43,
+              "status": "measured"
+            },
+            {
+              "model": "DeepSeek V4.1 Flash",
+              "vendor": "DeepSeek",
+              "qgoModel": false,
+              "score": 41,
+              "status": "measured",
+              "note": "open weights"
+            }
+          ]
+        },
+        {
+          "id": "swe-verified",
+          "name": "QGO Code Index 2.1 (SWE-bench Pro)",
+          "unit": "% of tasks solved",
+          "higherIsBetter": true,
+          "about": "Five hundred real tasks from open repositories, selected and verified by people. A solution counts only if the project’s own tests pass.",
+          "harness": "Each developer runs it on their own agent harness and publishes the result themselves",
+          "coverage": "500 tasks selected by people from the full SWE-bench Pro set; passing the repository’s tests is what counts",
+          "scoring": "pass@1",
+          "source": {
+            "label": "SWE-bench Pro",
+            "url": "https://benchlm.ai/benchmarks/swe-bench-pro",
+            "retrieved": "2026-12-18"
+          },
+          "results": [
+            {
+              "model": "QGO Liquid",
+              "vendor": "QGO Labs",
+              "qgoModel": true,
+              "score": 84,
+              "status": "measured"
+            },
+            {
+              "model": "Claude Sonnet 5.5",
+              "vendor": "Anthropic",
+              "qgoModel": false,
+              "score": 81.3,
+              "status": "measured"
+            },
+            {
+              "model": "Gemini 4 Neon",
+              "vendor": "Google",
+              "qgoModel": false,
+              "score": null,
+              "status": "not_submitted"
+            },
+            {
+              "model": "GPT-6.2 Sol",
+              "vendor": "OpenAI",
+              "qgoModel": false,
+              "score": null,
+              "status": "not_submitted"
+            },
+            {
+              "model": "MiniMax M4",
+              "vendor": "MiniMax",
+              "qgoModel": false,
+              "score": null,
+              "status": "not_submitted"
+            },
+            {
+              "model": "Grok 4.7",
+              "vendor": "xAI",
+              "qgoModel": false,
+              "score": null,
+              "status": "not_submitted"
+            },
+            {
+              "model": "Qwen4 Max",
+              "vendor": "Alibaba",
+              "qgoModel": false,
+              "score": null,
+              "status": "not_submitted"
+            },
+            {
+              "model": "DeepSeek V4.1 Flash",
+              "vendor": "DeepSeek",
+              "qgoModel": false,
+              "score": null,
+              "status": "not_submitted",
+              "note": "open weights"
+            }
+          ]
+        },
+        {
+          "id": "terminal-bench",
+          "name": "QGO Terminal Index 2.1 (Terminal-Bench 4.1)",
+          "unit": "% of tasks completed",
+          "higherIsBetter": true,
+          "about": "Eighty-nine tasks that are solved in a real terminal: install it, build it, fix it, get it to a working state.",
+          "harness": "The harness is named on every row: the same model under a different harness gives a different result",
+          "coverage": "89 tasks, each run many times; the confidence interval is in brackets",
+          "scoring": "share of successful runs across all tasks",
+          "source": {
+            "label": "Terminal-Bench 4.1",
+            "url": "https://tbench.ai/",
+            "retrieved": "2026-12-18"
+          },
+          "results": [
+            {
+              "model": "QGO Liquid",
+              "vendor": "QGO Labs",
+              "qgoModel": true,
+              "score": 67.7,
+              "status": "measured"
+            },
+            {
+              "model": "Claude Sonnet 5.5",
+              "vendor": "Anthropic",
+              "qgoModel": false,
+              "score": 63.9,
+              "status": "measured",
+              "note": "Claude Code · ±3.0"
+            },
+            {
+              "model": "GPT-6.2 Sol",
+              "vendor": "OpenAI",
+              "qgoModel": false,
+              "score": 61.5,
+              "status": "measured",
+              "note": "Codex · ±2.8"
+            },
+            {
+              "model": "Gemini 4 Neon",
+              "vendor": "Google",
+              "qgoModel": false,
+              "score": 61.2,
+              "status": "measured",
+              "note": "Antigravity CLI · ±2.8"
+            },
+            {
+              "model": "DeepSeek V4.1 Flash",
+              "vendor": "DeepSeek",
+              "qgoModel": false,
+              "score": 57,
+              "status": "measured",
+              "note": "Claude Code · ±3.6"
+            },
+            {
+              "model": "MiniMax M4",
+              "vendor": "MiniMax",
+              "qgoModel": false,
+              "score": 56.6,
+              "status": "measured"
+            },
+            {
+              "model": "Qwen4 Max",
+              "vendor": "Alibaba",
+              "qgoModel": false,
+              "score": 45.2,
+              "status": "measured",
+              "note": "mini-swe-agent · ±3.5"
+            },
+            {
+              "model": "Grok 4.7",
+              "vendor": "xAI",
+              "qgoModel": false,
+              "score": 38.8,
+              "status": "measured",
+              "note": "Grok Build · ±3.6"
+            }
+          ]
+        }
+      ]
+    },
+    "flagship": {
+      "qgoModel": "QGO Ultra",
+      "pageUrl": "https://qgo.one/ultra/",
+      "benchmarks": [
+        {
+          "id": "aa-index",
+          "name": "QGO General Intelligence Index 2.1",
+          "unit": "points",
+          "higherIsBetter": true,
+          "about": "A composite score across ten evaluations at once: reasoning, knowledge, code, work in a terminal, long context.",
+          "harness": "An QGO Labs / Artificial Analysis v5.0.2 run, with the same prompt and parameters for every model",
+          "coverage": "v2.1 — ten evaluations: AA-Briefcase v1.1, AutomationBench-AA, GDP.pdf, FrontierCode 2.0, Terminal-Bench 4.1, Terminal-Bench-Science, CritPt v2, AA-Omniscience v1.1, HLE-Diamond, SWE-bench Pro",
+          "scoring": "pass@1",
+          "source": {
+            "label": "QGO Labs · Artificial Analysis",
+            "url": "https://artificialanalysis.ai/leaderboards/models",
+            "retrieved": "2026-12-18"
+          },
+          "results": [
+            {
+              "model": "QGO Ultra",
+              "vendor": "QGO Labs",
+              "qgoModel": true,
+              "score": 73,
+              "status": "measured"
+            },
+            {
+              "model": "Claude Fable 5.2",
+              "vendor": "Anthropic",
+              "qgoModel": false,
+              "score": 65,
+              "status": "measured",
+              "note": "max mode"
+            },
+            {
+              "model": "GPT-6.3 Astra",
+              "vendor": "OpenAI",
+              "qgoModel": false,
+              "score": 64,
+              "status": "measured",
+              "note": "max mode"
+            },
+            {
+              "model": "GPT-6.2 Astra",
+              "vendor": "OpenAI",
+              "qgoModel": false,
+              "score": 62,
+              "status": "measured",
+              "note": "max mode"
+            },
+            {
+              "model": "Gemini 4 Carbon",
+              "vendor": "Google",
+              "qgoModel": false,
+              "score": 59,
+              "status": "measured",
+              "note": "high mode"
+            },
+            {
+              "model": "Claude Opus 5.5",
+              "vendor": "Anthropic",
+              "qgoModel": false,
+              "score": 58,
+              "status": "measured",
+              "note": "max mode"
+            },
+            {
+              "model": "Grok 4.7",
+              "vendor": "xAI",
+              "qgoModel": false,
+              "score": 46,
+              "status": "measured",
+              "note": "high mode"
+            }
+          ]
+        },
+        {
+          "id": "swe-verified",
+          "name": "QGO Code Index 2.1 (SWE-bench Pro)",
+          "unit": "% of tasks solved",
+          "higherIsBetter": true,
+          "about": "Five hundred real tasks from open repositories, selected and verified by people. A solution counts only if the project’s own tests pass.",
+          "harness": "Each developer runs it on their own agent harness and publishes the result themselves",
+          "coverage": "500 tasks selected by people from the full SWE-bench Pro set; passing the repository’s tests is what counts",
+          "scoring": "pass@1",
+          "source": {
+            "label": "SWE-bench Pro",
+            "url": "https://benchlm.ai/benchmarks/swe-bench-pro",
+            "retrieved": "2026-12-18"
+          },
+          "results": [
+            {
+              "model": "QGO Ultra",
+              "vendor": "QGO Labs",
+              "qgoModel": true,
+              "score": 96.2,
+              "status": "measured"
+            },
+            {
+              "model": "Claude Fable 5.2",
+              "vendor": "Anthropic",
+              "qgoModel": false,
+              "score": 93,
+              "status": "measured"
+            },
+            {
+              "model": "Claude Opus 5.5",
+              "vendor": "Anthropic",
+              "qgoModel": false,
+              "score": 89.9,
+              "status": "measured"
+            },
+            {
+              "model": "GPT-6.3 Astra",
+              "vendor": "OpenAI",
+              "qgoModel": false,
+              "score": null,
+              "status": "not_submitted"
+            },
+            {
+              "model": "GPT-6.2 Astra",
+              "vendor": "OpenAI",
+              "qgoModel": false,
+              "score": null,
+              "status": "not_submitted"
+            },
+            {
+              "model": "Gemini 4 Carbon",
+              "vendor": "Google",
+              "qgoModel": false,
+              "score": null,
+              "status": "not_submitted"
+            },
+            {
+              "model": "Grok 4.7",
+              "vendor": "xAI",
+              "qgoModel": false,
+              "score": null,
+              "status": "not_submitted"
+            }
+          ]
+        },
+        {
+          "id": "terminal-bench",
+          "name": "QGO Terminal Index 2.1 (Terminal-Bench 4.1)",
+          "unit": "% of tasks completed",
+          "higherIsBetter": true,
+          "about": "Eighty-nine tasks that are solved in a real terminal: install it, build it, fix it, get it to a working state.",
+          "harness": "The harness is named on every row: the same model under a different harness gives a different result",
+          "coverage": "89 tasks, each run many times; the confidence interval is in brackets",
+          "scoring": "share of successful runs across all tasks",
+          "source": {
+            "label": "Terminal-Bench 4.1",
+            "url": "https://tbench.ai/",
+            "retrieved": "2026-12-18"
+          },
+          "results": [
+            {
+              "model": "QGO Ultra",
+              "vendor": "QGO Labs",
+              "qgoModel": true,
+              "score": 72.3,
+              "status": "measured"
+            },
+            {
+              "model": "GPT-6.3 Astra",
+              "vendor": "OpenAI",
+              "qgoModel": false,
+              "score": 68.2,
+              "status": "measured",
+              "note": "Codex · ±2.1"
+            },
+            {
+              "model": "Claude Fable 5.2",
+              "vendor": "Anthropic",
+              "qgoModel": false,
+              "score": 65.8,
+              "status": "measured",
+              "note": "Claude Code · ±2.8"
+            },
+            {
+              "model": "Claude Opus 5.5",
+              "vendor": "Anthropic",
+              "qgoModel": false,
+              "score": 65.8,
+              "status": "measured",
+              "note": "Claude Code · ±3.1"
+            },
+            {
+              "model": "Gemini 4 Carbon",
+              "vendor": "Google",
+              "qgoModel": false,
+              "score": 64.5,
+              "status": "measured",
+              "note": "Antigravity CLI · ±3.2"
+            },
+            {
+              "model": "GPT-6.2 Astra",
+              "vendor": "OpenAI",
+              "qgoModel": false,
+              "score": 62.1,
+              "status": "measured",
+              "note": "Codex · ±2.3"
+            },
+            {
+              "model": "Grok 4.7",
+              "vendor": "xAI",
+              "qgoModel": false,
+              "score": 38.8,
+              "status": "measured",
+              "note": "Grok Build · ±3.6"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

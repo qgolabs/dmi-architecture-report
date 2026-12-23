@@ -1,0 +1,43 @@
+{
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-18",
+  "title": "DMI Architecture: Native 1.58-Bit Reasoning Core (W1.58A8-FP8), Three-Stage Predictor Loop, and Persistent Pre-RoPE NVMe KV Cache",
+  "creators": [
+    {
+      "name": "QGO Labs Research"
+    }
+  ],
+  "description": "<p><strong>Abstract.</strong> Classical monolithic Transformer models trained in FP16/BF16 precision conflate two competing objectives within a single weight array&mdash;storing a static corpus of facts and performing multi-step logical inference&mdash;while keeping the entire active KV cache resident in scarce GPU HBM. This technical report formalizes the proprietary closed-contour <strong>DMI</strong> architecture developed by <strong>QGO Labs</strong>. It rests on four co-designed principles:</p><ol><li><strong>Native 1.58-bit training of a ternary reasoning core from scratch</strong> under the <code>W1.58A8-FP8</code> scheme (ternary weights {-1, 0, +1} in 2-bit aligned packing and FP8 activations with extended-precision accumulation), cutting linear weight footprint by up to 8&times; versus FP16, eliminating weight multiplications in linear projections, and providing an information-theoretic foundation for separating reasoning from a static encyclopedia;</li><li><strong>Mandatory dual-tier search substrate</strong> (internal low-latency and external live tiers) with distillation of raw fragments inside the core and delivery of independent reference facts to output control;</li><li><strong>Three-stage closed-loop predictor system</strong>&mdash;an input planner (P1) with single-pass KV-block selection, an asynchronous online verifier (P2) with verification lag, tail freezing, and fixed-window span correction within latency budget <em>B</em><sub>max</sub> (evaluated continuously at every step on <code>QGO Ultra</code>), and output control (P3) via a sliding buffer with editing, erroneous draft disposal, and local re-prefill prior to emission;</li><li><strong>Persistent cross-chat hierarchical Pre-RoPE NVMe KV cache</strong> (distinct from external text RAG) that permanently retains user context across chat transitions through prefill/decode phase separation (single-pass load on prefill; autoregression served 100% from HBM3e), two-tier quantization (<code>warm FP8 / cold asym-INT4</code>), per-layer 4 KiB alignment, NVMe descriptors, multi-accelerator striping, Lookahead DMA, on-the-fly RoPE position re-anchoring, and <em>Boundary Fusion</em>.</li></ol><p><strong>Multilingual Editions Included (22 Languages):</strong> This record includes the canonical English technical report alongside 21 official localized editions (<code>en</code>, <code>ru</code>, <code>zh-Hans</code>, <code>zh-Hant</code>, <code>es</code>, <code>ar</code>, <code>pt</code>, <code>hi</code>, <code>id</code>, <code>fr</code>, <code>ja</code>, <code>de</code>, <code>ko</code>, <code>tr</code>, <code>it</code>, <code>vi</code>, <code>pl</code>, <code>uk</code>, <code>nl</code>, <code>th</code>, <code>fa</code>, <code>he</code>), matching the official web publication at <a href=\"https://qgo.one/research/\">https://qgo.one/research/</a>.</p>",
+  "access_right": "open",
+  "license": "cc-by-nd-4.0",
+  "language": "eng",
+  "version": "1.0.0",
+  "keywords": [
+    "DMI architecture",
+    "1.58-bit language models",
+    "ternary neural networks",
+    "W1.58A8-FP8",
+    "Pre-RoPE KV cache",
+    "NVMe KV cache",
+    "persistent cross-session AI memory",
+    "closed-loop LLM inference",
+    "large language models",
+    "QGO Labs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://qgo.one/research/",
+      "relation": "isIdenticalTo",
+      "resource_type": "publication-report",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://qgo.one/",
+      "relation": "isPartOf",
+      "resource_type": "other",
+      "scheme": "url"
+    }
+  ],
+  "notes": "© 2026 QGO Labs. Proprietary Technology Specification. QGO, QGO Labs, B.R.O., Liquid, Ultra, QGO Work, QGO Image, and DMI are trademarks and proprietary technologies of QGO Labs. Document text and figures are distributed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). No patent license, model weights, training recipes, or proprietary software license is granted by this publication."
+}

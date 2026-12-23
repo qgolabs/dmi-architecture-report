@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you reference the DMI architecture or this technical report, please cite it using the metadata below."
+title: "DMI Architecture: Native 1.58-Bit Reasoning Core (W1.58A8-FP8), Three-Stage Predictor Loop, and Persistent Pre-RoPE NVMe KV Cache"
+type: report
+authors:
+  - name: "QGO Labs Research"
+    website: "https://qgo.one"
+institution:
+  name: "QGO Labs"
+  website: "https://qgo.one"
+date-released: "2026-12-18"
+version: "1.0.0"
+url: "https://qgo.one/research/"
+repository-code: "https://github.com/qgolabs/dmi-architecture-report"
+license: "CC-BY-ND-4.0"
+keywords:
+  - "DMI architecture"
+  - "1.58-bit language models"
+  - "ternary neural networks"
+  - "W1.58A8-FP8"
+  - "Pre-RoPE KV cache"
+  - "NVMe KV cache"
+  - "persistent AI memory"
+  - "closed-loop inference"
+  - "QGO Labs"
+abstract: >-
+  Classical monolithic Transformer models trained in FP16/BF16 precision conflate two competing objectives within a single weight array—storing a static corpus of facts and performing multi-step logical inference—while keeping the entire active KV cache resident in scarce GPU HBM. This technical report formalizes the target DMI architecture developed by QGO Labs across four co-designed principles: (1) native 1.58-bit training of a ternary reasoning core from scratch under the W1.58A8-FP8 scheme; (2) a mandatory dual-tier search substrate with in-core distillation and independent reference facts; (3) a three-stage closed-loop predictor system (P1 planner & single-pass KV selector, P2 asynchronous lagged verifier with tail freezing and span correction, and P3 output sliding buffer with re-prefill); and (4) a persistent cross-chat hierarchical Pre-RoPE NVMe KV cache with phase separation, warm FP8 / cold asym-INT4 quantization, Lookahead DMA, RoPE position re-anchoring, and Boundary Fusion.

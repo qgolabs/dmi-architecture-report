@@ -1,0 +1,39 @@
+Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)
+& QGO Labs Proprietary Technology Reservation Notice
+===========================================================================
+
+Copyright (c) 2026 QGO Labs (https://qgo.one/).
+
+1. DOCUMENT & SPECIFICATION LICENSE (CC BY-ND 4.0)
+--------------------------------------------------
+The technical reports (PDF and Markdown editions), mathematical formulations,
+diagrams, and benchmark summary tables contained in this repository are made
+available under the Creative Commons Attribution-NoDerivatives 4.0
+International License ("CC BY-ND 4.0").
+
+You are free to:
+  * Share — copy and redistribute the material in any medium or format for any
+    purpose, even commercially, provided it is distributed unmodified and in
+    whole, with clear attribution to QGO Labs and a link to the canonical
+    publication at https://qgo.one/research/.
+
+Under the following terms:
+  * Attribution — You must give appropriate credit to QGO Labs, provide a link
+    to the license (https://creativecommons.org/licenses/by-nd/4.0/), and
+    indicate if changes were made. You may not suggest that QGO Labs endorses
+    you or your use.
+  * NoDerivatives — If you remix, transform, or build upon the material, you
+    may not distribute the modified material.
+
+Full legal code: https://creativecommons.org/licenses/by-nd/4.0/legalcode
+
+2. RESERVATION OF PROPRIETARY RIGHTS, PATENTS & TRADEMARKS
+----------------------------------------------------------
+Nothing in this repository or technical report grants, by implication,
+estoppel, or otherwise, any license or right under any patent, trade secret,
+model weights, training data, proprietary software, or trademark of QGO Labs.
+
+"QGO", "QGO Labs", "B.R.O.", "QGO Liquid", "QGO Ultra", "QGO Work",
+"QGO Image", "DMI", and the QGO mark are trademarks and proprietary
+technologies of QGO Labs. All rights not expressly granted under Section 1
+above are strictly reserved by QGO Labs.
