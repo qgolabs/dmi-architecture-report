@@ -1,10 +1,11 @@
 # DMI Architecture: Native 1.58-Bit Reasoning Core (`W1.58A8-FP8`), Three-Stage Predictor Loop, and Persistent Pre-RoPE NVMe KV Cache
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25579314.svg)](https://doi.org/10.5281/zenodo.25579314)
 [![Organization](https://img.shields.io/badge/QGO_Labs-Architecture_Research-0c0c0e)](https://qgo.one/research/)
 [![Languages](https://img.shields.io/badge/Editions-22_Languages-0071e3)](#multilingual-pdf-editions-22-languages)
 [![Document License](https://img.shields.io/badge/Report_License-CC_BY--ND_4.0-4b5563)](./LICENSE)
 
-Official technical report repository by **QGO Labs** ([`https://qgo.one/research/`](https://qgo.one/research/)).
+Official technical report repository by **QGO Labs** ([`https://qgo.one/research/`](https://qgo.one/research/) · Permanent CERN Zenodo DOI: [`10.5281/zenodo.25579314`](https://doi.org/10.5281/zenodo.25579314)).
 
 > **Scope & Proprietary Notice:** This repository contains the architectural specification whitepaper (in 22 languages) and open model benchmark reference data (`data/benchmarks-2.1.json`). DMI, QGO B.R.O., QGO Liquid, and QGO Ultra are proprietary closed-contour technologies of QGO Labs; model weights, training pipelines, and proprietary inference runtime source code are not distributed.
 
@@ -82,7 +83,8 @@ Alongside the DMI architecture report on [`https://qgo.one/research/`](https://q
   institution = {QGO Labs},
   year        = {2026},
   month       = dec,
-  url         = {https://qgo.one/research/}
+  doi         = {10.5281/zenodo.25579314},
+  url         = {https://doi.org/10.5281/zenodo.25579314}
 }
 ```
 

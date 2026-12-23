@@ -10,6 +10,7 @@ institution:
   website: "https://qgo.one"
 date-released: "2026-12-18"
 version: "1.0.0"
+doi: "10.5281/zenodo.25579314"
 url: "https://qgo.one/research/"
 repository-code: "https://github.com/qgolabs/dmi-architecture-report"
 license: "CC-BY-ND-4.0"
